@@ -20,7 +20,13 @@ BUILDENV_TAG=v0.0.92
 # and should be kept up-to-date to leverage the latest platform features.
 # See release notes: https://docs.luthersystems.com/luther/platform/release-notes
 # v2.252.0 or later: the claim flow is a defflow (phylum/claim.lisp).
-SUBSTRATE_VERSION=v2.253.0
+# From v2.266.1 on, substrate keeps connector requests in a private data
+# collection of their own, connectorhub, so three versions move together:
+# connectorhub v0.0.32 or later reads it, and fabric-network-builder v0.1.4 or
+# later adds it to a new network. A network made by an older builder lacks it,
+# and each connector request on it fails. To replace it, run make down,
+# make -C fabric clean-generated and make up.
+SUBSTRATE_VERSION=v2.266.1
 CC_VERSION=${SUBSTRATE_VERSION}
 CHAINCODE_VERSION=${CC_VERSION}
 VERSION_SUBSTRATE=${CC_VERSION} # is this needed
@@ -29,10 +35,10 @@ SHIROCLIENT_VERSION=${SUBSTRATE_VERSION}
 # event keys (connectorhub#229), the SQL steps send bound args, which older
 # hubs drop (connectorhub#296), and the Zoho and ServiceNow steps call
 # create_invoice and create_incident, which older hubs refuse (connectorhub#298).
-CONNECTORHUB_VERSION=v0.0.29.SNAPSHOT.13-4cb2d682
+CONNECTORHUB_VERSION=v0.0.32
 SHIROTESTER_VERSION=${SUBSTRATE_VERSION}
 # https://github.com/luthersystems/fabric-network-builder
-NETWORK_BUILDER_VERSION=v0.1.0
+NETWORK_BUILDER_VERSION=v0.1.4
 MARTIN_VERSION=v0.1.0
 
 # A golang module proxy server can greatly help speed up docker builds but the

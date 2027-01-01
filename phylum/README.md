@@ -114,7 +114,8 @@ Rules the steps apply:
 - The ID document must name the claim id that Oracle returned.
 - Every SQL value is a bound arg (`:1` for Oracle, `?` for MySQL and SAP
   HANA), never SQL text, so no value needs quoting.
-- The flow needs connectorhub v0.0.29.SNAPSHOT.13 or later: older hubs
+- The flow needs connectorhub v0.0.32 or later, which reads the connectorhub
+  collection. Hubs before v0.0.29.SNAPSHOT.13 also
   drop bound args and refuse Zoho `create_invoice` and ServiceNow
   `create_incident`.
 
